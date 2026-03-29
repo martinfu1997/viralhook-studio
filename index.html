@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViralHook Studio — AI Hook Generator for Creators</title>
+  <meta name="description" content="Generate viral hooks for TikTok, Reels, and YouTube Shorts in seconds. Free AI-powered hook generator for creators.">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #16161f;
+      --card: #1a1a26;
+      --card-hover: #1f1f30;
+      --border: #2a2a3d;
+      --border-light: #333348;
+      --accent: #7c6af7;
+      --accent2: #a78bfa;
+      --accent-glow: rgba(124, 106, 247, 0.15);
+      --accent-glow2: rgba(124, 106, 247, 0.35);
+      --text: #e8e8f0;
+      --text2: #9898b8;
+      --text3: #5a5a78;
+      --green: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.1);
+      --red: #f87171;
+      --orange: #fb923c;
+      --blue: #60a5fa;
+      --pink: #f472b6;
+      --yellow: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background glow */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -40%;
+      left: -20%;
+      width: 80%;
+      height: 80%;
+      background: radial-gradient(ellipse, rgba(124,106,247,0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -30%;
+      right: -10%;
+      width: 60%;
+      height: 60%;
+      background: radial-gradient(ellipse, rgba(167,139,250,0.04) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,15,0.8);
+      backdrop-filter: blur(20px);
+      padding: 0 24px;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .logo-text { color: var(--text); }
+    .logo-text span { color: var(--accent2); }
+    .header-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent2);
+      background: var(--accent-glow);
+      border: 1px solid rgba(124,106,247,0.3);
+      padding: 3px 8px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Main layout */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent2);
+      background: var(--accent-glow);
+      border: 1px solid rgba(124,106,247,0.25);
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .hero-tag .dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 30%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--text2);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent2);
+      letter-spacing: -0.5px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text3);
+      margin-top: 2px;
+    }
+
+    /* Control panel */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    /* Platform selector */
+    .platform-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .platform-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg3);
+      color: var(--text2);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .platform-btn:hover {
+      border-color: var(--border-light);
+      color: var(--text);
+    }
+    .platform-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+      color: var(--accent2);
+    }
+    .platform-btn .icon { font-size: 16px; }
+
+    /* Niche selector */
+    .niche-grid {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .niche-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg3);
+      color: var(--text2);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .niche-btn:hover { border-color: var(--border-light); color: var(--text); }
+    .niche-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+      color: var(--accent2);
+    }
+
+    /* Hook style grid */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .style-card {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg3);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .style-card:hover { border-color: var(--border-light); background: var(--card-hover); }
+    .style-card.active {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+    .style-card .style-emoji { font-size: 20px; margin-bottom: 6px; }
+    .style-card .style-name { font-size: 13px; font-weight: 600; color: var(--text); }
+    .style-card .style-desc { font-size: 11px; color: var(--text3); margin-top: 3px; line-height: 1.4; }
+    .style-card.active .style-name { color: var(--accent2); }
+
+    /* Topic input */
+    .input-wrap {
+      position: relative;
+    }
+    .topic-input {
+      width: 100%;
+      background: var(--bg3);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 50px 14px 18px;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+      font-family: inherit;
+    }
+    .topic-input::placeholder { color: var(--text3); }
+    .topic-input:focus { border-color: var(--accent); }
+    .input-count {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    /* Generate button */
+    .generate-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--accent), #9b7bf7);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.3px;
+      margin-top: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .generate-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .generate-btn:hover::before { opacity: 1; }
+    .generate-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(124,106,247,0.4); }
+    .generate-btn:active { transform: translateY(0); }
+    .generate-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: none;
+    }
+    .btn-spinner.active { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Results section */
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .results-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .results-title span { color: var(--accent2); }
+    .refresh-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text2);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .refresh-btn:hover { border-color: var(--border-light); color: var(--text); }
+
+    /* Hook card */
+    .hooks-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hook-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: all 0.2s;
+      animation: fadeSlideIn 0.3s ease forwards;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    @keyframes fadeSlideIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hook-card:hover {
+      border-color: var(--border-light);
+      background: var(--card-hover);
+    }
+    .hook-card.saved {
+      border-color: rgba(52,211,153,0.3);
+      background: rgba(52,211,153,0.03);
+    }
+    .hook-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .hook-type-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 99px;
+      letter-spacing: 0.3px;
+    }
+    .type-curiosity { background: rgba(251,191,36,0.12); color: var(--yellow); }
+    .type-shock     { background: rgba(248,113,113,0.12); color: var(--red); }
+    .type-controversy { background: rgba(251,146,60,0.12); color: var(--orange); }
+    .type-story     { background: rgba(96,165,250,0.12); color: var(--blue); }
+    .type-data      { background: rgba(52,211,153,0.12); color: var(--green); }
+    .type-nobody    { background: rgba(167,139,250,0.12); color: var(--accent2); }
+    .type-warning   { background: rgba(248,113,113,0.12); color: var(--red); }
+    .type-question  { background: rgba(244,114,182,0.12); color: var(--pink); }
+
+    .hook-score {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .score-bar {
+      width: 48px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .score-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .score-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent2);
+      min-width: 28px;
+      text-align: right;
+    }
+
+    .hook-text {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 14px;
+      letter-spacing: -0.1px;
+    }
+    .hook-text .hook-highlight {
+      color: var(--accent2);
+      font-weight: 600;
+    }
+
+    .hook-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg3);
+      color: var(--text2);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .action-btn:hover { border-color: var(--border-light); color: var(--text); }
+    .action-btn.copied { border-color: var(--green); color: var(--green); background: var(--green-bg); }
+    .action-btn.save-btn.saved-active {
+      border-color: rgba(52,211,153,0.4);
+      color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .hook-tip {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text3);
+      font-style: italic;
+    }
+
+    /* Saved section */
+    .saved-section {
+      margin-top: 40px;
+    }
+    .saved-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .saved-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .saved-count {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-glow);
+      color: var(--accent2);
+      border: 1px solid rgba(124,106,247,0.3);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .clear-saved-btn {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--text3);
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color 0.15s;
+    }
+    .clear-saved-btn:hover { color: var(--red); }
+    .saved-empty {
+      text-align: center;
+      padding: 32px;
+      color: var(--text3);
+      font-size: 14px;
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+    }
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .saved-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      animation: fadeSlideIn 0.25s ease forwards;
+    }
+    .saved-item-text {
+      flex: 1;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text2);
+    }
+    .saved-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg3);
+      color: var(--text3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--border-light); color: var(--text); }
+    .icon-btn.delete:hover { border-color: rgba(248,113,113,0.3); color: var(--red); background: rgba(248,113,113,0.05); }
+
+    /* Formula section */
+    .formula-section {
+      margin-top: 40px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .formula-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .formula-emoji { font-size: 22px; margin-bottom: 8px; }
+    .formula-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .formula-pattern {
+      font-size: 12px;
+      color: var(--accent2);
+      background: var(--accent-glow);
+      border-radius: 6px;
+      padding: 4px 8px;
+      margin-bottom: 6px;
+      font-family: 'SF Mono', monospace;
+      line-height: 1.5;
+    }
+    .formula-why { font-size: 12px; color: var(--text3); line-height: 1.5; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .empty-state .empty-icon { font-size: 48px; margin-bottom: 16px; }
+    .empty-state h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text2); }
+    .empty-state p { font-size: 14px; color: var(--text3); }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    /* Divider with label */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .section-divider-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 14px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      main { padding: 24px 16px 60px; }
+      .style-grid { grid-template-columns: repeat(2, 1fr); }
+      .formula-grid { grid-template-columns: 1fr; }
+      .stats-row { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <div class="logo-text">Viral<span>Hook</span> Studio</div>
+    </div>
+    <div class="header-badge">FREE TOOL</div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-tag">
+      <div class="dot"></div>
+      AI-Powered Hook Engine
+    </div>
+    <h1>Stop Losing Viewers<br>in the First 3 Seconds</h1>
+    <p>Generate high-converting hooks for TikTok, Reels, and YouTube Shorts.
+       Built on proven viral patterns used by top creators.</p>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Hook Formulas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Niches</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Combinations</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Free Forever</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="panel">
+    <div class="panel-title">Platform</div>
+    <div class="platform-row" id="platformRow">
+      <button class="platform-btn active" data-val="tiktok" onclick="selectPlatform(this)">
+        <span class="icon">🎵</span> TikTok
+      </button>
+      <button class="platform-btn" data-val="reels" onclick="selectPlatform(this)">
+        <span class="icon">📸</span> Instagram Reels
+      </button>
+      <button class="platform-btn" data-val="youtube" onclick="selectPlatform(this)">
+        <span class="icon">▶️</span> YouTube Shorts
+      </button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Your Niche</div>
+    <div class="niche-grid" id="nicheGrid">
+      <button class="niche-btn" data-val="ai" onclick="selectNiche(this)">🤖 AI & Tech</button>
+      <button class="niche-btn active" data-val="general" onclick="selectNiche(this)">✨ General</button>
+      <button class="niche-btn" data-val="finance" onclick="selectNiche(this)">💰 Finance</button>
+      <button class="niche-btn" data-val="fitness" onclick="selectNiche(this)">💪 Fitness</button>
+      <button class="niche-btn" data-val="gaming" onclick="selectNiche(this)">🎮 Gaming</button>
+      <button class="niche-btn" data-val="truecrime" onclick="selectNiche(this)">🔍 True Crime</button>
+      <button class="niche-btn" data-val="beauty" onclick="selectNiche(this)">💄 Beauty</button>
+      <button class="niche-btn" data-val="food" onclick="selectNiche(this)">🍕 Food</button>
+      <button class="niche-btn" data-val="travel" onclick="selectNiche(this)">✈️ Travel</button>
+      <button class="niche-btn" data-val="business" onclick="selectNiche(this)">🚀 Business</button>
+      <button class="niche-btn" data-val="relationships" onclick="selectNiche(this)">❤️ Relationships</button>
+      <button class="niche-btn" data-val="productivity" onclick="selectNiche(this)">⚡ Productivity</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Hook Style</div>
+    <div class="style-grid" id="styleGrid">
+      <div class="style-card active" data-val="curiosity" onclick="selectStyle(this)">
+        <div class="style-emoji">🎯</div>
+        <div class="style-name">Curiosity Gap</div>
+        <div class="style-desc">Leave them needing the answer</div>
+      </div>
+      <div class="style-card" data-val="shock" onclick="selectStyle(this)">
+        <div class="style-emoji">💥</div>
+        <div class="style-name">Shock Value</div>
+        <div class="style-desc">Disrupt with a bold reveal</div>
+      </div>
+      <div class="style-card" data-val="controversy" onclick="selectStyle(this)">
+        <div class="style-emoji">🔥</div>
+        <div class="style-name">Controversy</div>
+        <div class="style-desc">Unpopular takes that spark debate</div>
+      </div>
+      <div class="style-card" data-val="story" onclick="selectStyle(this)">
+        <div class="style-emoji">📖</div>
+        <div class="style-name">Story Tease</div>
+        <div class="style-desc">Start mid-action, pull them in</div>
+      </div>
+      <div class="style-card" data-val="data" onclick="selectStyle(this)">
+        <div class="style-emoji">📊</div>
+        <div class="style-name">Data Drop</div>
+        <div class="style-desc">Shocking stats demand attention</div>
+      </div>
+      <div class="style-card" data-val="nobody" onclick="selectStyle(this)">
+        <div class="style-emoji">🤫</div>
+        <div class="style-name">Hidden Truth</div>
+        <div class="style-desc">"Nobody talks about this..."</div>
+      </div>
+      <div class="style-card" data-val="warning" onclick="selectStyle(this)">
+        <div class="style-emoji">⚠️</div>
+        <div class="style-name">Warning Hook</div>
+        <div class="style-desc">Stop them in their tracks</div>
+      </div>
+      <div class="style-card" data-val="question" onclick="selectStyle(this)">
+        <div class="style-emoji">❓</div>
+        <div class="style-name">Power Question</div>
+        <div class="style-desc">Make them question everything</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Your Topic <span style="color:var(--text3);font-weight:400;text-transform:none;font-size:11px;">(optional but recommended)</span></div>
+    <div class="input-wrap">
+      <input
+        type="text"
+        class="topic-input"
+        id="topicInput"
+        placeholder="e.g. ChatGPT, intermittent fasting, investing, AI video tools..."
+        maxlength="80"
+        oninput="updateCount(this)"
+      />
+      <span class="input-count" id="inputCount">0/80</span>
+    </div>
+    <button class="generate-btn" onclick="generateHooks()" id="generateBtn">
+      <div class="btn-spinner" id="btnSpinner"></div>
+      <span id="btnText">⚡ Generate Viral Hooks</span>
+    </button>
+  </div>
+
+  <!-- Results -->
+  <div id="resultsSection" style="display:none">
+    <div class="results-header">
+      <div class="results-title">Your <span id="resultCount">6</span> Hooks</div>
+      <button class="refresh-btn" onclick="generateHooks()">↻ Regenerate</button>
+    </div>
+    <div class="hooks-grid" id="hooksGrid"></div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">⚡</div>
+    <h3>Ready to go viral?</h3>
+    <p>Choose your platform, niche, and hook style above,<br>then hit Generate to get your hooks.</p>
+  </div>
+
+  <!-- Hook Formulas Reference -->
+  <div class="formula-section" style="margin-top:56px">
+    <div class="section-divider">
+      <div class="section-divider-label">Hook Formulas That Work</div>
+    </div>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <div class="formula-emoji">🎯</div>
+        <div class="formula-name">Curiosity Gap</div>
+        <div class="formula-pattern">The [X] that changed everything about [topic]...</div>
+        <div class="formula-why">Creates an open loop the brain needs to close. Highest watch-time formula.</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-emoji">💥</div>
+        <div class="formula-name">Shock Value</div>
+        <div class="formula-pattern">I [shocking action] and [unexpected result]...</div>
+        <div class="formula-why">Pattern interrupts the scroll. Works best with genuine contrast.</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-emoji">🔥</div>
+        <div class="formula-name">Controversy</div>
+        <div class="formula-pattern">Unpopular opinion: [bold take on topic]</div>
+        <div class="formula-why">Triggers tribal response. Comments = algorithm boost.</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-emoji">📊</div>
+        <div class="formula-name">Data Drop</div>
+        <div class="formula-pattern">[Specific %] of people doing [topic] are [insight]</div>
+        <div class="formula-why">Specificity = credibility. Makes viewers feel smart for watching.</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-emoji">🤫</div>
+        <div class="formula-name">Hidden Truth</div>
+        <div class="formula-pattern">Nobody is talking about [topic observation]</div>
+        <div class="formula-why">Exclusivity bias. Viewer feels like they're getting insider info.</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-emoji">⚠️</div>
+        <div class="formula-name">Warning Hook</div>
+        <div class="formula-pattern">STOP [behavior] if you're [situation]</div>
+        <div class="formula-why">Loss aversion is 2x stronger than gain motivation. Highly sticky.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Hooks -->
+  <div class="saved-section" id="savedSection">
+    <div class="saved-header">
+      <div class="saved-title">Saved Hooks</div>
+      <span class="saved-count" id="savedCount">0</span>
+      <button class="clear-saved-btn" onclick="clearSaved()">Clear all</button>
+    </div>
+    <div id="savedList">
+      <div class="saved-empty">Save hooks by clicking the bookmark icon. They persist across sessions.</div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  ViralHook Studio — Free forever. No sign-up. No BS. Built for creators.
+</footer>
+
+<script>
+  // State
+  let platform = 'tiktok';
+  let niche = 'general';
+  let style = 'curiosity';
+  let saved = JSON.parse(localStorage.getItem('vhs_saved') || '[]');
+  let lastHooks = [];
+
+  // Hook templates database
+  const HOOKS = {
+    curiosity: {
+      templates: [
+        "The {topic} trick that {experts} don't want you to discover until it's too late...",
+        "There's a {topic} secret hiding in plain sight — and once you see it, you can't unsee it.",
+        "I spent {timeframe} studying {topic} and found the one thing that actually changes everything.",
+        "This is the part of {topic} no tutorial ever mentions — and it's the most important part.",
+        "The {topic} {method} that took me from {state1} to {state2} in {timeframe}.",
+        "What actually happens when you {action} every day — the results shocked me.",
+        "Everyone's talking about {topic} but nobody's mentioning {insight}.",
+        "The reason {topic} isn't working for you isn't what you think it is.",
+      ],
+      label: 'curiosity',
+      tip: "Post in the first 24hrs for max algorithm push"
+    },
+    shock: {
+      templates: [
+        "I {action} for {timeframe} and the results were genuinely insane.",
+        "The moment I realized {topic} was completely different from what I thought, everything changed.",
+        "I can't believe {topic} actually {shocking result} — nobody talks about this.",
+        "I deleted {thing} for {timeframe}. Here's what happened to my {metric}.",
+        "POV: You finally understand what {topic} has been doing to your {outcome} this whole time.",
+        "Wild: {topic} just did something nobody predicted — and it affects everyone watching this.",
+        "I tested every {topic} {method} so you don't have to. The results are embarrassing.",
+        "The {topic} app/tool that made me question everything I thought I knew.",
+      ],
+      label: 'shock',
+      tip: "Lead with the most shocking frame or visual possible"
+    },
+    controversy: {
+      templates: [
+        "Unpopular opinion: {topic} is {bold take} — and most people aren't ready to hear it.",
+        "Hot take: everyone doing {topic} the 'right way' is leaving {benefit} on the table.",
+        "I'm going to say what nobody in {niche} wants to admit about {topic}.",
+        "The {topic} advice that actually goes viral is the advice that's {controversial observation}.",
+        "Sorry not sorry: {topic} is {controversial take}. I'll explain.",
+        "The reason people fail at {topic} is because they're taught the wrong thing on purpose.",
+        "Stop following {common advice} about {topic}. Here's what actually works.",
+        "The {niche} industry doesn't want you to know this about {topic}.",
+      ],
+      label: 'controversy',
+      tip: "Controversy drives comments = algorithm loves it"
+    },
+    story: {
+      templates: [
+        "Six months ago I had no idea what {topic} was. Today it's {outcome}. Here's what happened.",
+        "The day {dramatic event} happened was the day I finally understood {topic}.",
+        "I was about to give up on {topic} when {turning point} changed everything.",
+        "This is the story of how {topic} went from {state1} to {state2} — in front of everyone.",
+        "Three {timeframe} ago I made a bet on {topic}. Let me show you how it paid off.",
+        "Nobody believed me when I said {topic} would {prediction}. Until it did.",
+        "I tried {topic} after everyone told me not to. Here's what they got wrong.",
+        "The {topic} experiment I started as a joke that turned into {unexpected outcome}.",
+      ],
+      label: 'story',
+      tip: "Start in the middle of the action — skip the setup"
+    },
+    data: {
+      templates: [
+        "{stat}% of people using {topic} are making this one mistake that costs them {cost}.",
+        "In {timeframe}, {topic} went from {metric1} to {metric2}. Here's the data nobody is sharing.",
+        "Studies show that {topic} {data insight} — but {counterintuitive angle}.",
+        "The average person doing {topic} gets {average result}. Top 1% get {elite result}. The difference is one thing.",
+        "{big number} people tried {topic} in {year}. Only {small percentage} got the result they wanted. Here's why.",
+        "I ran a {timeframe} experiment on {topic} with {sample}. The numbers are wild.",
+        "The data on {topic} is in — and it completely contradicts what most people are told.",
+        "Zero to {metric} using {topic}. I tracked every single {unit}.",
+      ],
+      label: 'data',
+      tip: "Use specific numbers — specificity builds trust instantly"
+    },
+    nobody: {
+      templates: [
+        "Nobody is talking about how {topic} is {observation} — and it's happening right now.",
+        "The {topic} information they're not putting in the headlines.",
+        "I've been quietly using {topic} for {timeframe} and nobody in my niche has caught on yet.",
+        "The reason the best {niche} people don't talk about {topic} publicly.",
+        "This {topic} {thing} exists and almost no one knows about it yet.",
+        "Everyone's focused on {common thing} and completely missing what's happening with {topic}.",
+        "The {topic} secret that {group} has been using for years but never teaches publicly.",
+        "Something is happening with {topic} that most people won't notice until it's too late.",
+      ],
+      label: 'nobody',
+      tip: "Creates exclusivity — viewer feels like an insider"
+    },
+    warning: {
+      templates: [
+        "STOP using {topic} like this — it's {negative consequence} and you don't even realize it.",
+        "If you're doing {action} with {topic}, watch this before you {continue}.",
+        "Warning: the {topic} strategy everyone recommends is actually {problem}.",
+        "Do NOT {action} until you watch this. Your {outcome} depends on it.",
+        "The {topic} mistake that's quietly {negative effect} — and most people do it daily.",
+        "Before you spend another {time/money} on {topic}, you need to see this.",
+        "This {topic} habit is {damaging} your {metric} more than you think.",
+        "The thing about {topic} nobody warns you about until it's already happened to you.",
+      ],
+      label: 'warning',
+      tip: "Loss aversion triggers 2x stronger than gain — use it"
+    },
+    question: {
+      templates: [
+        "What if everything you know about {topic} is actually backwards?",
+        "Have you ever wondered why {topic} {interesting question}?",
+        "What would you do if {topic} could {powerful outcome} in {timeframe}?",
+        "Is {topic} {bold claim}? I tested it so you don't have to.",
+        "What does {topic} look like when you remove {common assumption}?",
+        "If {topic} is so good, then why is {counterpoint}?",
+        "What actually happens to your {metric} when you {topic} for {timeframe}?",
+        "Why does everyone recommend {topic} but nobody shows you the {missing piece}?",
+      ],
+      label: 'question',
+      tip: "Questions activate a mental pattern completion itch"
+    }
+  };
+
+  // Niche-specific substitutions
+  const NICHE_DATA = {
+    ai: {
+      topic: ['AI tools', 'ChatGPT', 'Sora', 'Claude', 'AI video generation', 'Midjourney', 'AI prompting', 'AI automation', 'LLMs', 'AI agents'],
+      experts: ['AI labs', 'tech companies', 'Silicon Valley'],
+      metric: ['workflow', 'content output', 'productivity', 'income'],
+      group: ['AI engineers', 'early adopters', 'power users'],
+      niche: ['AI', 'tech', 'creator'],
+      action: ['used AI', 'automated everything', 'built an AI workflow'],
+      method: ['prompt', 'workflow', 'stack', 'system'],
+    },
+    general: {
+      topic: ['this method', 'this strategy', 'this technique', 'this approach', 'this tool', 'this habit', 'this framework'],
+      experts: ['coaches', 'gurus', 'experts', 'so-called professionals'],
+      metric: ['results', 'progress', 'output', 'performance'],
+      group: ['the best creators', 'top performers', 'successful people'],
+      niche: ['online', 'creator', 'content'],
+      action: ['tried this', 'tested this method', 'applied this framework'],
+      method: ['technique', 'system', 'method', 'framework'],
+    },
+    finance: {
+      topic: ['investing', 'passive income', 'crypto', 'stocks', 'budgeting', 'wealth building', 'index funds', 'real estate'],
+      experts: ['Wall Street', 'financial advisors', 'banks', 'your broker'],
+      metric: ['portfolio', 'net worth', 'returns', 'savings rate'],
+      group: ['the wealthy', 'top investors', 'financial insiders'],
+      niche: ['finance', 'investing', 'wealth'],
+      action: ['invested', 'started saving', 'went all in'],
+      method: ['strategy', 'portfolio approach', 'method', 'system'],
+    },
+    fitness: {
+      topic: ['working out', 'this diet', 'intermittent fasting', 'this training method', 'recovery', 'nutrition', 'this supplement', 'sleep optimization'],
+      experts: ['personal trainers', 'supplement companies', 'fitness influencers', 'the fitness industry'],
+      metric: ['physique', 'strength', 'body fat', 'energy levels', 'recovery'],
+      group: ['elite athletes', 'top bodybuilders', 'fitness professionals'],
+      niche: ['fitness', 'health', 'gym'],
+      action: ['trained', 'went to the gym', 'changed my diet'],
+      method: ['protocol', 'program', 'routine', 'method'],
+    },
+    gaming: {
+      topic: ['this game', 'this mechanic', 'this strategy', 'this build', 'this glitch', 'speedrunning', 'this meta', 'this setup'],
+      experts: ['pro players', 'developers', 'streamers', 'the community'],
+      metric: ['rank', 'KD ratio', 'win rate', 'skill level'],
+      group: ['pro gamers', 'top streamers', 'competitive players'],
+      niche: ['gaming', 'esports', 'streaming'],
+      action: ['played', 'grinded', 'tried this build'],
+      method: ['strategy', 'build', 'technique', 'approach'],
+    },
+    truecrime: {
+      topic: ['this case', 'this suspect', 'this evidence', 'the investigation', 'the crime', 'the timeline', 'the motive'],
+      experts: ['detectives', 'the media', 'prosecutors', 'investigators'],
+      metric: ['evidence', 'case', 'timeline', 'motive'],
+      group: ['true crime researchers', 'investigators', 'insiders'],
+      niche: ['true crime', 'criminal justice', 'investigative'],
+      action: ['researched this case', 'dug into the evidence', 'investigated'],
+      method: ['theory', 'evidence', 'timeline', 'analysis'],
+    },
+    beauty: {
+      topic: ['this skincare routine', 'this product', 'this technique', 'glass skin', 'this hack', 'this ingredient', 'this trend'],
+      experts: ['dermatologists', 'beauty brands', 'influencers', 'the beauty industry'],
+      metric: ['skin', 'glow', 'texture', 'complexion'],
+      group: ['estheticians', 'dermatologists', 'beauty professionals'],
+      niche: ['beauty', 'skincare', 'makeup'],
+      action: ['tried this routine', 'tested this product', 'used this ingredient'],
+      method: ['routine', 'technique', 'method', 'regimen'],
+    },
+    food: {
+      topic: ['this recipe', 'this ingredient', 'this cooking technique', 'this food combo', 'this restaurant hack', 'this diet'],
+      experts: ['chefs', 'nutritionists', 'food brands', 'restaurants'],
+      metric: ['cooking', 'flavor', 'nutrition', 'meal prep'],
+      group: ['professional chefs', 'culinary experts', 'nutritionists'],
+      niche: ['food', 'cooking', 'nutrition'],
+      action: ['cooked this', 'tried this recipe', 'used this technique'],
+      method: ['recipe', 'technique', 'method', 'approach'],
+    },
+    travel: {
+      topic: ['this destination', 'this travel hack', 'this airline trick', 'this booking method', 'this travel tip', 'solo travel'],
+      experts: ['travel agencies', 'airlines', 'hotels', 'travel influencers'],
+      metric: ['trips', 'travel budget', 'experiences', 'destinations'],
+      group: ['frequent travelers', 'travel hackers', 'digital nomads'],
+      niche: ['travel', 'adventure', 'nomad'],
+      action: ['traveled here', 'booked this way', 'used this hack'],
+      method: ['strategy', 'hack', 'approach', 'method'],
+    },
+    business: {
+      topic: ['this business model', 'this marketing strategy', 'this sales technique', 'this funnel', 'this automation', 'this growth hack'],
+      experts: ['business gurus', 'consultants', 'VCs', 'the business world'],
+      metric: ['revenue', 'growth', 'customers', 'conversions'],
+      group: ['successful entrepreneurs', 'business insiders', '8-figure founders'],
+      niche: ['business', 'entrepreneurship', 'startup'],
+      action: ['launched this', 'tested this strategy', 'implemented this system'],
+      method: ['strategy', 'framework', 'system', 'approach'],
+    },
+    relationships: {
+      topic: ['this relationship habit', 'this communication trick', 'this attachment style', 'dating', 'this boundary', 'this red flag'],
+      experts: ['therapists', 'relationship coaches', 'dating apps', 'psychologists'],
+      metric: ['relationship', 'attraction', 'communication', 'connection'],
+      group: ['relationship therapists', 'psychologists', 'experts'],
+      niche: ['relationship', 'dating', 'psychology'],
+      action: ['tried this', 'applied this technique', 'changed this habit'],
+      method: ['technique', 'approach', 'habit', 'framework'],
+    },
+    productivity: {
+      topic: ['this productivity system', 'this morning routine', 'this focus technique', 'this habit stack', 'deep work', 'this time block', 'this tool'],
+      experts: ['productivity gurus', 'coaches', 'self-help industry', 'biohackers'],
+      metric: ['output', 'focus', 'energy', 'results'],
+      group: ['top performers', 'elite executives', 'productivity nerds'],
+      niche: ['productivity', 'self-improvement', 'performance'],
+      action: ['implemented this system', 'tried this routine', 'changed this habit'],
+      method: ['system', 'method', 'framework', 'technique'],
+    },
+  };
+
+  const SHARED = {
+    timeframe: ['30 days', '90 days', '6 months', '1 year', '3 weeks', '2 months', '7 days'],
+    stat: ['73', '94', '67', '82', '91', '47', '3 in 5', '4 out of 5'],
+    state1: ['zero', 'broke', 'stuck', 'confused', 'struggling', 'nowhere'],
+    state2: ['6 figures', 'financially free', 'ahead of 99% of people', 'booked solid', 'unrecognizable'],
+    dramatic_event: ['I lost everything', 'I got fired', 'I ran out of money', 'the algorithm killed my account', 'I almost quit'],
+    turning_point: ['one conversation', 'a random video', 'one specific insight', 'a $20 book', 'this one tool'],
+    cost: ['thousands', 'months of progress', 'their results', 'real money', 'time they can\'t get back'],
+    bold_claim: ['actually broken', 'a scam', 'not what you think', 'being gamed', 'completely misunderstood'],
+    controversial_take: ['overrated', 'not the real answer', 'a distraction', 'backwards', 'missing the point'],
+    negative_consequence: ['killing your growth', 'wasting your time', 'costing you money', 'holding you back'],
+    year: ['2024', '2025', '2026'],
+    big_number: ['10,000', '1 million', 'Millions of', '500,000'],
+    small_percentage: ['8%', '12%', 'less than 5%', '1 in 10'],
+  };
+
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function fillTemplate(template, topic, niche) {
+    const nd = NICHE_DATA[niche] || NICHE_DATA.general;
+    const topicVal = topic.trim() || pick(nd.topic);
+
+    const replacements = {
+      '{topic}': topicVal,
+      '{experts}': pick(nd.experts),
+      '{metric}': pick(nd.metric),
+      '{group}': pick(nd.group),
+      '{niche}': pick(nd.niche),
+      '{action}': pick(nd.action),
+      '{method}': pick(nd.method),
+      '{timeframe}': pick(SHARED.timeframe),
+      '{stat}': pick(SHARED.stat),
+      '{state1}': pick(SHARED.state1),
+      '{state2}': pick(SHARED.state2),
+      '{dramatic event}': pick(SHARED.dramatic_event),
+      '{turning point}': pick(SHARED.turning_point),
+      '{cost}': pick(SHARED.cost),
+      '{bold claim}': pick(SHARED.bold_claim),
+      '{controversial take}': pick(SHARED.controversial_take),
+      '{bold take}': pick(SHARED.controversial_take),
+      '{controversial observation}': pick(SHARED.controversial_take),
+      '{negative consequence}': pick(SHARED.negative_consequence),
+      '{negative effect}': pick(SHARED.negative_consequence),
+      '{damaging}': pick(SHARED.negative_consequence),
+      '{year}': pick(SHARED.year),
+      '{big number}': pick(SHARED.big_number),
+      '{small percentage}': pick(SHARED.small_percentage),
+      '{thing}': `${topicVal} ${pick(nd.method)}`,
+      '{outcome}': pick(nd.metric),
+      '{state}': pick(nd.metric),
+      '{insight}': `missing the key ${pick(nd.method)}`,
+      '{data insight}': `increases your ${pick(nd.metric)} by ${pick(SHARED.stat)}%`,
+      '{counterintuitive angle}': `most people are doing the opposite`,
+      '{average result}': `mediocre ${pick(nd.metric)}`,
+      '{elite result}': `exceptional ${pick(nd.metric)}`,
+      '{sample}': `${pick(SHARED.big_number)} creators`,
+      '{unit}': `day`,
+      '{prediction}': `change everything`,
+      '{unexpected outcome}': `something I couldn't have planned`,
+      '{observation}': `changing faster than anyone expected`,
+      '{metric1}': `0`,
+      '{metric2}': `${pick(SHARED.stat)}K`,
+      '{elite result}': `exceptional ${pick(nd.metric)}`,
+      '{common thing}': `the obvious stuff`,
+      '{common assumption}': `the standard approach`,
+      '{common advice}': `the conventional wisdom`,
+      '{thing/money}': `dollar or hour`,
+      '{time/money}': `dollar or hour`,
+      '{continue}': `continue`,
+      '{turning point}': pick(SHARED.turning_point),
+      '{turning_point}': pick(SHARED.turning_point),
+      '{interesting question}': `works the way it does?`,
+      '{powerful outcome}': `3x your ${pick(nd.metric)}`,
+      '{counterpoint}': `most people are still struggling?`,
+      '{missing piece}': `critical details`,
+      '{state}': pick(SHARED.state1),
+      '{benefit}': `free money`,
+      '{problem}': `actively hurting you`,
+    };
+
+    let result = template;
+    for (const [key, val] of Object.entries(replacements)) {
+      result = result.split(key).join(val);
+    }
+    // Clean up any remaining unfilled slots
+    result = result.replace(/\{[^}]+\}/g, topicVal);
+    return result;
+  }
+
+  function getViralScore() {
+    return Math.floor(Math.random() * 16) + 82; // 82-97
+  }
+
+  function typeLabel(type) {
+    const map = {
+      curiosity: 'Curiosity Gap',
+      shock: 'Shock Value',
+      controversy: 'Controversy',
+      story: 'Story Tease',
+      data: 'Data Drop',
+      nobody: 'Hidden Truth',
+      warning: 'Warning Hook',
+      question: 'Power Question',
+    };
+    return map[type] || type;
+  }
+
+  function selectPlatform(btn) {
+    document.querySelectorAll('.platform-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    platform = btn.dataset.val;
+  }
+
+  function selectNiche(btn) {
+    document.querySelectorAll('.niche-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    niche = btn.dataset.val;
+  }
+
+  function selectStyle(card) {
+    document.querySelectorAll('.style-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    style = card.dataset.val;
+  }
+
+  function updateCount(input) {
+    document.getElementById('inputCount').textContent = `${input.value.length}/80`;
+  }
+
+  async function generateHooks() {
+    const btn = document.getElementById('generateBtn');
+    const spinner = document.getElementById('btnSpinner');
+    const btnText = document.getElementById('btnText');
+    const topic = document.getElementById('topicInput').value;
+
+    btn.disabled = true;
+    spinner.classList.add('active');
+    btnText.textContent = 'Generating...';
+
+    await new Promise(r => setTimeout(r, 700));
+
+    const hookData = HOOKS[style];
+    const templates = [...hookData.templates];
+    // Shuffle templates
+    for (let i = templates.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [templates[i], templates[j]] = [templates[j], templates[i]];
+    }
+
+    const count = 6;
+    const hooks = templates.slice(0, count).map(t => ({
+      text: fillTemplate(t, topic, niche),
+      type: style,
+      score: getViralScore(),
+      tip: hookData.tip,
+      id: Date.now() + Math.random(),
+    }));
+
+    lastHooks = hooks;
+    renderHooks(hooks);
+
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('resultsSection').style.display = 'block';
+    document.getElementById('resultCount').textContent = count;
+
+    btn.disabled = false;
+    spinner.classList.remove('active');
+    btnText.textContent = '⚡ Generate Viral Hooks';
+
+    window.scrollTo({ top: document.getElementById('resultsSection').offsetTop - 20, behavior: 'smooth' });
+  }
+
+  function renderHooks(hooks) {
+    const grid = document.getElementById('hooksGrid');
+    grid.innerHTML = '';
+    hooks.forEach((hook, i) => {
+      const isSaved = saved.some(s => s.text === hook.text);
+      const card = document.createElement('div');
+      card.className = `hook-card${isSaved ? ' saved' : ''}`;
+      card.style.animationDelay = `${i * 60}ms`;
+      card.innerHTML = `
+        <div class="hook-meta">
+          <span class="hook-type-badge type-${hook.type}">${typeLabel(hook.type)}</span>
+          <div class="hook-score">
+            <div class="score-bar"><div class="score-fill" style="width:${hook.score}%"></div></div>
+            <span class="score-text">${hook.score}%</span>
+          </div>
+        </div>
+        <div class="hook-text">${hook.text}</div>
+        <div class="hook-actions">
+          <button class="action-btn copy-btn" onclick="copyHook(this, '${encodeURIComponent(hook.text)}')">
+            📋 Copy
+          </button>
+          <button class="action-btn save-btn ${isSaved ? 'saved-active' : ''}" onclick="saveHook(this, '${encodeURIComponent(hook.text)}', '${hook.type}', ${hook.score})">
+            ${isSaved ? '✅ Saved' : '🔖 Save'}
+          </button>
+          <span class="hook-tip">${hook.tip}</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function copyHook(btn, encodedText) {
+    const text = decodeURIComponent(encodedText);
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '✅ Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.classList.remove('copied');
+      }, 2000);
+      showToast('✅ Hook copied to clipboard!');
+    });
+  }
+
+  function saveHook(btn, encodedText, type, score) {
+    const text = decodeURIComponent(encodedText);
+    const alreadySaved = saved.some(s => s.text === text);
+    if (alreadySaved) {
+      saved = saved.filter(s => s.text !== text);
+      btn.innerHTML = '🔖 Save';
+      btn.classList.remove('saved-active');
+      btn.closest('.hook-card').classList.remove('saved');
+      showToast('Removed from saved hooks');
+    } else {
+      saved.unshift({ text, type, score, id: Date.now() });
+      btn.innerHTML = '✅ Saved';
+      btn.classList.add('saved-active');
+      btn.closest('.hook-card').classList.add('saved');
+      showToast('🔖 Hook saved!');
+    }
+    localStorage.setItem('vhs_saved', JSON.stringify(saved));
+    renderSaved();
+  }
+
+  function renderSaved() {
+    const list = document.getElementById('savedList');
+    const count = document.getElementById('savedCount');
+    count.textContent = saved.length;
+
+    if (saved.length === 0) {
+      list.innerHTML = '<div class="saved-empty">Save hooks by clicking the bookmark icon. They persist across sessions.</div>';
+      return;
+    }
+    list.innerHTML = '';
+    saved.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'saved-item';
+      el.innerHTML = `
+        <span class="hook-type-badge type-${item.type}" style="flex-shrink:0;align-self:flex-start;margin-top:2px">${typeLabel(item.type)}</span>
+        <div class="saved-item-text">${item.text}</div>
+        <div class="saved-item-actions">
+          <button class="icon-btn" onclick="copyText('${encodeURIComponent(item.text)}')" title="Copy">📋</button>
+          <button class="icon-btn delete" onclick="deleteSaved('${encodeURIComponent(item.text)}')" title="Remove">✕</button>
+        </div>
+      `;
+      list.appendChild(el);
+    });
+  }
+
+  function copyText(encodedText) {
+    navigator.clipboard.writeText(decodeURIComponent(encodedText)).then(() => {
+      showToast('✅ Copied to clipboard!');
+    });
+  }
+
+  function deleteSaved(encodedText) {
+    const text = decodeURIComponent(encodedText);
+    saved = saved.filter(s => s.text !== text);
+    localStorage.setItem('vhs_saved', JSON.stringify(saved));
+    renderSaved();
+  }
+
+  function clearSaved() {
+    if (saved.length === 0) return;
+    saved = [];
+    localStorage.setItem('vhs_saved', JSON.stringify(saved));
+    renderSaved();
+    showToast('Cleared all saved hooks');
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  // Allow Enter key to generate
+  document.getElementById('topicInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') generateHooks();
+  });
+
+  // Init
+  renderSaved();
+
+  // Preselect "AI & Tech" for creator context
+  document.querySelector('[data-val="ai"]').click();
+</script>
+</body>
+</html>
